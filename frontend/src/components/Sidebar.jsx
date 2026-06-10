@@ -1,85 +1,49 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import {
+  FaTachometerAlt,
+  FaCogs,
+  FaCar,
+  FaExclamationTriangle,
+  FaWrench,
+  FaFileInvoiceDollar,
+  FaMoneyBillWave,
+} from "react-icons/fa";
+
+const NAV_ITEMS = [
+  { to: "/dashboard",    icon: <FaTachometerAlt />,       label: "Dashboard"    },
+  { to: "/components",   icon: <FaCogs />,                label: "Components"   },
+  { to: "/vehicles",     icon: <FaCar />,                 label: "Vehicles"     },
+  { to: "/issues",       icon: <FaExclamationTriangle />, label: "Issues"       },
+  { to: "/repair-items", icon: <FaWrench />,              label: "Repair Items" },
+  { to: "/invoices",     icon: <FaFileInvoiceDollar />,   label: "Invoices"     },
+  { to: "/revenue",      icon: <FaMoneyBillWave />,       label: "Revenue"      },
+];
 
 const Sidebar = () => {
+  const { pathname } = useLocation();
+
   return (
-    <div
-      className="bg-dark text-white p-3"
-      style={{
-        width: "250px",
-        minHeight: "100vh",
-      }}
-    >
-      <h4 className="mb-4">
-        VSMS
-      </h4>
+    <aside className="vsms-sidebar">
+      <div className="sidebar-brand">
+        <div className="sidebar-brand-icon">
+          <FaCar />
+        </div>
+        <span className="sidebar-brand-title">VSMS</span>
+      </div>
 
-      <ul className="nav flex-column">
-
-        <li className="nav-item mb-2">
+      <nav className="sidebar-nav">
+        {NAV_ITEMS.map(({ to, icon, label }) => (
           <Link
-            className="nav-link text-white"
-            to="/dashboard"
+            key={to}
+            to={to}
+            className={`sidebar-link${pathname === to ? " active" : ""}`}
           >
-            Dashboard
+            {icon}
+            {label}
           </Link>
-        </li>
-
-        <li className="nav-item mb-2">
-          <Link
-            className="nav-link text-white"
-            to="/components"
-          >
-            Components
-          </Link>
-        </li>
-
-        <li className="nav-item mb-2">
-          <Link
-            className="nav-link text-white"
-            to="/vehicles"
-          >
-            Vehicles
-          </Link>
-        </li>
-
-        <li className="nav-item mb-2">
-          <Link
-            className="nav-link text-white"
-            to="/issues"
-          >
-            Issues
-          </Link>
-        </li>
-
-        <li className="nav-item mb-2">
-          <Link
-            className="nav-link text-white"
-            to="/repair-items"
-          >
-            Repairs
-          </Link>
-        </li>
-
-        <li className="nav-item mb-2">
-          <Link
-            className="nav-link text-white"
-            to="/invoices"
-          >
-            Invoices
-          </Link>
-        </li>
-
-        <li className="nav-item">
-          <Link
-            className="nav-link text-white"
-            to="/revenue"
-          >
-            Revenue
-          </Link>
-        </li>
-
-      </ul>
-    </div>
+        ))}
+      </nav>
+    </aside>
   );
 };
 

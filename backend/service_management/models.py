@@ -78,7 +78,8 @@ class Invoice(models.Model):
 
     subtotal = models.DecimalField(
         max_digits=10,
-        decimal_places=2
+        decimal_places=2,
+        default=0
     )
 
     labor_charge = models.DecimalField(
@@ -89,7 +90,8 @@ class Invoice(models.Model):
 
     total_amount = models.DecimalField(
         max_digits=10,
-        decimal_places=2
+        decimal_places=2,
+        default=0
     )
 
     payment_status = models.CharField(
@@ -101,6 +103,31 @@ class Invoice(models.Model):
     created_at = models.DateTimeField(
         auto_now_add=True
     )
+
+    def calculate_total(self):
+        subtotal = 0
+
+        issues = Issue.objects.filter(vehicle=self.vehicle)
+
+        for issue in issues:
+            for item in issue.repair_items.all():
+
+                if item.action_type == "NEW":
+                    subtotal += (
+                        item.component.purchase_price * item.quantity
+                    )
+
+                elif item.action_type == "REPAIR":
+                    subtotal += (
+                        item.component.repair_price * item.quantity
+                    )
+
+        self.subtotal = subtotal
+        self.total_amount = subtotal + self.labor_charge
+
+    def save(self, *args, **kwargs):
+        self.calculate_total()
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"Invoice {self.id}"

@@ -1,23 +1,23 @@
+import { useLocation } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 
 const MainLayout = ({ children }) => {
+  const { pathname } = useLocation();
+
+  if (pathname === "/login" || pathname === "/") {
+    return <>{children}</>;
+  }
+
   return (
-    <div className="d-flex">
-
+    <div className="app-wrapper">
       <Sidebar />
-
-      <div
-        className="flex-grow-1"
-      >
+      <div className="main-content">
         <Navbar />
-
-        <div className="p-4">
+        <div className="page-body">
           {children}
         </div>
-
       </div>
-
     </div>
   );
 };

@@ -1,0 +1,65 @@
+asgiref==3.11.1
+Django==5.2.15
+django-cors-headers==4.9.0
+djangorestframework==3.17.1
+sqlparse==0.5.5
+typing_extensions==4.15.0
+tzdata==2026.2
+
+# Vehicle Service Management System
+
+## Tech Stack
+- Django REST Framework
+- React.js
+- SQLite
+- Bootstrap
+- Recharts
+
+## Features
+
+### Component Management
+- Register components
+- Purchase and repair pricing
+
+### Vehicle Management
+- Register vehicles
+- Track service status
+
+### Issue Management
+- Report vehicle issues
+
+### Repair Items
+- Select new or repair components
+- Quantity management
+
+### Invoice Management
+- Automatic subtotal calculation
+- Labor charges
+- Total amount generation
+- Payment simulation
+
+### Revenue Analytics
+- Daily Revenue
+- Monthly Revenue
+- Yearly Revenue
+- Revenue Charts
+
+## Setup
+
+### Backend
+
+cd backend
+
+pip install -r requirements.txt
+
+python manage.py migrate
+
+python manage.py runserver
+
+### Frontend
+
+cd frontend
+
+npm install
+
+npm run dev

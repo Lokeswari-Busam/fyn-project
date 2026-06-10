@@ -1,0 +1,8 @@
+/* Simple form label style */
+.field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 5px;
+  display: block;
+}
